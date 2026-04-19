@@ -18,7 +18,7 @@ const Header = () => {
     <header className="fixed top-0 left-0 right-0 z-40 bg-[#0a0a0a]/80 backdrop-blur-md border-b border-[#161616]">
       <div className="max-w-[1600px] mx-auto px-6 md:px-10 flex items-center justify-between h-16">
         <Link to="/" className="flex items-center gap-3">
-          <div className="w-2 h-2 bg-[#f59e0b]" />
+          <div className="w-2 h-2 bg-[#FF680A]" />
           <span className="font-mono text-[0.72rem] tracking-[0.28em] text-white">STUDIO SKYE</span>
         </Link>
         <nav className="hidden md:flex items-center gap-8">
@@ -28,7 +28,7 @@ const Header = () => {
               to={n.to}
               className={({ isActive }) =>
                 `font-mono text-[0.72rem] tracking-[0.22em] uppercase transition-colors ${
-                  isActive ? "text-[#f59e0b]" : "text-neutral-400 hover:text-white"
+                  isActive ? "text-[#FF680A]" : "text-neutral-400 hover:text-white"
                 }`
               }
             >
@@ -41,7 +41,7 @@ const Header = () => {
           href={studio.instagram}
           target="_blank"
           rel="noreferrer"
-          className="hidden md:inline-flex items-center gap-2 text-neutral-400 hover:text-[#f59e0b] transition-colors"
+          className="hidden md:inline-flex items-center gap-2 text-neutral-400 hover:text-[#FF680A] transition-colors"
           aria-label="Instagram"
         >
           <Instagram size={16} strokeWidth={1.4} />
@@ -65,7 +65,7 @@ const Header = () => {
                 onClick={() => setOpen(false)}
                 className={({ isActive }) =>
                   `font-mono text-sm tracking-[0.22em] uppercase ${
-                    isActive ? "text-[#f59e0b]" : "text-neutral-300"
+                    isActive ? "text-[#FF680A]" : "text-neutral-300"
                   }`
                 }
               >
@@ -86,7 +86,7 @@ const Footer = () => {
       <div className="max-w-[1600px] mx-auto px-6 md:px-10 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
         <div className="md:col-span-2">
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-2 h-2 bg-[#f59e0b]" />
+            <div className="w-2 h-2 bg-[#FF680A]" />
             <span className="font-mono text-[0.72rem] tracking-[0.28em] text-white">STUDIO SKYE</span>
           </div>
           <p className="text-neutral-400 max-w-md leading-relaxed text-sm">
@@ -95,14 +95,14 @@ const Footer = () => {
         </div>
         <div>
           <div className="font-mono text-[0.65rem] tracking-[0.28em] text-neutral-500 uppercase mb-4">Contact</div>
-          <a href={`mailto:${studio.email}`} className="block text-neutral-300 hover:text-[#f59e0b] transition-colors text-sm">
+          <a href={`mailto:${studio.email}`} className="block text-neutral-300 hover:text-[#FF680A] transition-colors text-sm">
             {studio.email}
           </a>
           <span className="block text-neutral-500 text-sm mt-1 font-mono">{studio.location}</span>
         </div>
         <div>
           <div className="font-mono text-[0.65rem] tracking-[0.28em] text-neutral-500 uppercase mb-4">Suivre</div>
-          <a href={studio.instagram} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-neutral-300 hover:text-[#f59e0b] transition-colors text-sm">
+          <a href={studio.instagram} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-neutral-300 hover:text-[#FF680A] transition-colors text-sm">
             Instagram <ArrowUpRight size={14} />
           </a>
         </div>

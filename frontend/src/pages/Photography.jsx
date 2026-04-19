@@ -35,7 +35,7 @@ const Photography = () => {
                 onClick={() => setFilter(c)}
                 className={`px-4 py-2 border font-mono text-[0.7rem] tracking-[0.2em] uppercase transition-colors ${
                   filter === c
-                    ? "border-[#f59e0b] text-[#f59e0b]"
+                    ? "border-[#FF680A] text-[#FF680A]"
                     : "border-[#1f1f1f] text-neutral-400 hover:text-white hover:border-[#2a2a2a]"
                 }`}
               >
@@ -80,22 +80,29 @@ const Photography = () => {
                   {/* Metadata panel on active */}
                   <div className={`absolute inset-x-0 bottom-0 p-5 md:p-6 transition-opacity duration-500 ${isActive ? "opacity-100" : "opacity-0"}`}>
                     <div className="bg-[#0a0a0a]/85 backdrop-blur-sm border border-[#1f1f1f] p-4 md:p-5">
-                      <div className="flex items-start justify-between mb-3">
-                        <h3 className="text-white text-lg md:text-xl font-light tracking-wide">{p.title}</h3>
-                        <span className="font-mono text-[0.65rem] tracking-[0.22em] text-[#f59e0b]">{p.category}</span>
+                      <div className="flex items-start justify-between mb-4 gap-4">
+                        <div>
+                          <div className="font-mono text-[0.6rem] tracking-[0.22em] text-neutral-600 uppercase mb-1">Projet</div>
+                          <h3 className="text-white text-base md:text-lg font-light tracking-wide">{p.project}</h3>
+                        </div>
+                        <span className="font-mono text-[0.65rem] tracking-[0.22em] text-[#FF680A] whitespace-nowrap">{p.category}</span>
                       </div>
-                      <div className="grid grid-cols-3 gap-3 font-mono text-[0.65rem] tracking-[0.18em] text-neutral-500 uppercase">
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 font-mono text-[0.62rem] tracking-[0.18em] uppercase">
                         <div>
-                          <div className="text-neutral-600">Lieu</div>
-                          <div className="text-neutral-200 mt-1 normal-case tracking-normal">{p.location}</div>
+                          <div className="text-neutral-600">Appareil</div>
+                          <div className="text-neutral-100 mt-1 normal-case tracking-normal">{p.appareil}</div>
                         </div>
                         <div>
-                          <div className="text-neutral-600">Date</div>
-                          <div className="text-neutral-200 mt-1">{p.date}</div>
+                          <div className="text-neutral-600">Objectif</div>
+                          <div className="text-neutral-100 mt-1 normal-case tracking-normal">{p.objectif}</div>
                         </div>
                         <div>
-                          <div className="text-neutral-600">Matériel</div>
-                          <div className="text-neutral-200 mt-1 normal-case tracking-normal">{p.camera}</div>
+                          <div className="text-neutral-600">ISO</div>
+                          <div className="text-neutral-100 mt-1">{p.iso}</div>
+                        </div>
+                        <div>
+                          <div className="text-neutral-600">LUT</div>
+                          <div className="text-neutral-100 mt-1 normal-case tracking-normal">{p.lut}</div>
                         </div>
                       </div>
                     </div>

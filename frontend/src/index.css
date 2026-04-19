@@ -19,7 +19,7 @@ body {
 
 .font-mono { font-family: 'JetBrains Mono', monospace; }
 
-::selection { background: #f59e0b; color: #0a0a0a; }
+::selection { background: #FF680A; color: #0a0a0a; }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar { width: 8px; height: 8px; }
@@ -35,19 +35,19 @@ body {
     --card-foreground: 0 0% 91%;
     --popover: 0 0% 6%;
     --popover-foreground: 0 0% 91%;
-    --primary: 36 95% 52%;
+    --primary: 22 100% 52%;
     --primary-foreground: 0 0% 4%;
     --secondary: 0 0% 10%;
     --secondary-foreground: 0 0% 91%;
     --muted: 0 0% 10%;
     --muted-foreground: 0 0% 55%;
-    --accent: 36 95% 52%;
+    --accent: 22 100% 52%;
     --accent-foreground: 0 0% 4%;
     --destructive: 0 72% 45%;
     --destructive-foreground: 0 0% 98%;
     --border: 0 0% 14%;
     --input: 0 0% 14%;
-    --ring: 36 95% 52%;
+    --ring: 22 100% 52%;
     --radius: 0.125rem;
   }
 }
@@ -58,7 +58,7 @@ body {
 
 /* Thin focus ring */
 button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
-  outline: 1px solid #f59e0b;
+  outline: 1px solid #FF680A;
   outline-offset: 2px;
 }
 

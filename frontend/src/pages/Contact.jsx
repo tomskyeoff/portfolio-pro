@@ -39,7 +39,7 @@ const Contact = () => {
             <span>{studio.location}</span>
           </div>
           <h1 className="text-white font-light leading-[0.95] tracking-[-0.02em]" style={{fontSize:"clamp(2.5rem, 7vw, 7rem)"}}>
-            Parlons de <span className="italic font-serif text-[#f59e0b]">votre projet.</span>
+            Parlons de <span className="italic font-serif text-[#FF680A]">votre projet.</span>
           </h1>
           <p className="mt-8 max-w-xl text-neutral-400 leading-relaxed">
             Décrivez votre intention, le contexte et les formats attendus. Nous revenons vers vous sous 48h.
@@ -56,33 +56,33 @@ const Contact = () => {
               <div className="row"><span className="k">EMAIL</span><span className="v">{studio.email}</span></div>
               <div className="row"><span className="k">BASE</span><span className="v">FRANCE</span></div>
               <div className="row"><span className="k">RÉPONSE</span><span className="v">48H</span></div>
-              <div className="row"><span className="k">STATUS</span><span className="v text-[#f59e0b]">OPEN · 2025</span></div>
+              <div className="row"><span className="k">STATUS</span><span className="v text-[#FF680A]">OPEN · 2025</span></div>
             </div>
 
-            <a href={`mailto:${studio.email}`} className="flex items-center justify-between border border-[#1f1f1f] p-5 hover:border-[#f59e0b] transition-colors group">
+            <a href={`mailto:${studio.email}`} className="flex items-center justify-between border border-[#1f1f1f] p-5 hover:border-[#FF680A] transition-colors group">
               <div className="flex items-center gap-4">
-                <Mail size={18} className="text-[#f59e0b]" strokeWidth={1.4} />
+                <Mail size={18} className="text-[#FF680A]" strokeWidth={1.4} />
                 <div>
                   <div className="font-mono text-[0.62rem] tracking-[0.22em] text-neutral-500 uppercase">Email direct</div>
                   <div className="text-white text-sm mt-1">{studio.email}</div>
                 </div>
               </div>
-              <ArrowUpRight size={16} className="text-neutral-500 group-hover:text-[#f59e0b]" />
+              <ArrowUpRight size={16} className="text-neutral-500 group-hover:text-[#FF680A]" />
             </a>
 
-            <a href={studio.instagram} target="_blank" rel="noreferrer" className="flex items-center justify-between border border-[#1f1f1f] p-5 hover:border-[#f59e0b] transition-colors group">
+            <a href={studio.instagram} target="_blank" rel="noreferrer" className="flex items-center justify-between border border-[#1f1f1f] p-5 hover:border-[#FF680A] transition-colors group">
               <div className="flex items-center gap-4">
-                <Instagram size={18} className="text-[#f59e0b]" strokeWidth={1.4} />
+                <Instagram size={18} className="text-[#FF680A]" strokeWidth={1.4} />
                 <div>
                   <div className="font-mono text-[0.62rem] tracking-[0.22em] text-neutral-500 uppercase">Instagram</div>
                   <div className="text-white text-sm mt-1">@le_studio_skye</div>
                 </div>
               </div>
-              <ArrowUpRight size={16} className="text-neutral-500 group-hover:text-[#f59e0b]" />
+              <ArrowUpRight size={16} className="text-neutral-500 group-hover:text-[#FF680A]" />
             </a>
 
             <div className="flex items-center gap-4 border border-[#1f1f1f] p-5">
-              <MapPin size={18} className="text-[#f59e0b]" strokeWidth={1.4} />
+              <MapPin size={18} className="text-[#FF680A]" strokeWidth={1.4} />
               <div>
                 <div className="font-mono text-[0.62rem] tracking-[0.22em] text-neutral-500 uppercase">Localisation</div>
                 <div className="text-white text-sm mt-1">{studio.location}</div>
@@ -109,7 +109,7 @@ const Contact = () => {
                   name="projectType"
                   value={form.projectType}
                   onChange={onChange}
-                  className="w-full bg-transparent border border-[#1f1f1f] text-white px-4 py-3 focus:border-[#f59e0b] outline-none transition-colors"
+                  className="w-full bg-transparent border border-[#1f1f1f] text-white px-4 py-3 focus:border-[#FF680A] outline-none transition-colors"
                 >
                   {["Photographie", "Vidéo", "Graphisme", "Direction artistique", "Autre"].map((o) => (
                     <option key={o} value={o} className="bg-[#0a0a0a]">{o}</option>
@@ -127,7 +127,7 @@ const Contact = () => {
                 value={form.message}
                 onChange={onChange}
                 placeholder="Décrivez le contexte, le livrable attendu, la date souhaitée…"
-                className="w-full bg-transparent border border-[#1f1f1f] text-white px-4 py-3 focus:border-[#f59e0b] outline-none transition-colors resize-none"
+                className="w-full bg-transparent border border-[#1f1f1f] text-white px-4 py-3 focus:border-[#FF680A] outline-none transition-colors resize-none"
               />
             </div>
 
@@ -155,7 +155,7 @@ const Field = ({ label, name, value, onChange, type = "text", placeholder }) => 
       value={value}
       onChange={onChange}
       placeholder={placeholder}
-      className="w-full bg-transparent border border-[#1f1f1f] text-white px-4 py-3 focus:border-[#f59e0b] outline-none transition-colors placeholder:text-neutral-700"
+      className="w-full bg-transparent border border-[#1f1f1f] text-white px-4 py-3 focus:border-[#FF680A] outline-none transition-colors placeholder:text-neutral-700"
     />
   </div>
 );

@@ -26,7 +26,7 @@ const Home = () => {
             <div className="sec-label mb-8">Studio de création visuelle</div>
             <h1 className="text-white leading-[0.95] tracking-[-0.02em] font-light" style={{fontSize:"clamp(3rem, 9vw, 9rem)"}}>
               Studio<br/>
-              <span className="italic font-serif text-[#f59e0b]">SKYE</span>
+              <span className="italic font-serif text-[#FF680A]">SKYE</span>
             </h1>
             <p className="mt-10 max-w-xl text-neutral-400 text-base md:text-lg leading-relaxed">
               Nous composons des images cinématographiques. Lumière directionnelle, silence, contraste — une approche maîtrisée de la photographie, de la vidéo et du graphisme.
@@ -48,7 +48,7 @@ const Home = () => {
         {/* bottom scroll indicator */}
         <div className="mt-16 flex items-center justify-between font-mono text-[0.68rem] tracking-[0.22em] text-neutral-500 uppercase">
           <div className="flex items-center gap-3">
-            <ArrowDown size={14} className="text-[#f59e0b]" />
+            <ArrowDown size={14} className="text-[#FF680A]" />
             <span>Dérouler</span>
           </div>
           <div className="flex gap-6">
@@ -64,11 +64,11 @@ const Home = () => {
         <div className="marquee-track flex whitespace-nowrap gap-16 font-mono text-[0.8rem] tracking-[0.3em] text-neutral-500 uppercase">
           {Array.from({ length: 2 }).map((_, k) => (
             <div key={k} className="flex gap-16">
-              <span>Direction artistique</span><span className="text-[#f59e0b]">·</span>
-              <span>Photographie cinématographique</span><span className="text-[#f59e0b]">·</span>
-              <span>Réalisation vidéo</span><span className="text-[#f59e0b]">·</span>
-              <span>Identité visuelle</span><span className="text-[#f59e0b]">·</span>
-              <span>Édition</span><span className="text-[#f59e0b]">·</span>
+              <span>Direction artistique</span><span className="text-[#FF680A]">·</span>
+              <span>Photographie cinématographique</span><span className="text-[#FF680A]">·</span>
+              <span>Réalisation vidéo</span><span className="text-[#FF680A]">·</span>
+              <span>Identité visuelle</span><span className="text-[#FF680A]">·</span>
+              <span>Édition</span><span className="text-[#FF680A]">·</span>
             </div>
           ))}
         </div>
@@ -115,7 +115,7 @@ const Home = () => {
               <div key={s.code} className="bg-[#0a0a0a] p-8 md:p-10 min-h-[280px] flex flex-col justify-between group hover:bg-[#0d0d0d] transition-colors">
                 <div className="flex items-start justify-between">
                   <span className="font-mono text-[0.7rem] tracking-[0.22em] text-neutral-500">{s.code}</span>
-                  <ArrowUpRight size={16} className="text-neutral-600 group-hover:text-[#f59e0b] transition-colors" />
+                  <ArrowUpRight size={16} className="text-neutral-600 group-hover:text-[#FF680A] transition-colors" />
                 </div>
                 <div>
                   <h3 className="text-white text-xl font-light tracking-wider mb-3">{s.title}</h3>
@@ -159,7 +159,7 @@ const Home = () => {
                 </div>
                 <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between">
                   <span className="text-white text-sm tracking-wide">{p.title}</span>
-                  <span className="font-mono text-[0.65rem] tracking-[0.22em] text-neutral-400">{p.date}</span>
+                  <span className="font-mono text-[0.65rem] tracking-[0.22em] text-neutral-400">{p.category}</span>
                 </div>
               </Link>
             ))}
@@ -174,7 +174,7 @@ const Home = () => {
             <div className="sec-label mb-6">Collaborer / 04</div>
             <h2 className="text-white font-light leading-[1.05] tracking-tight" style={{fontSize:"clamp(2.25rem, 6vw, 5.5rem)"}}>
               Un projet,<br/>
-              <span className="italic font-serif text-[#f59e0b]">une intention.</span>
+              <span className="italic font-serif text-[#FF680A]">une intention.</span>
             </h2>
           </div>
           <div className="col-span-12 md:col-span-4 flex flex-col gap-3">

@@ -16,7 +16,7 @@ const Video = () => {
             <span>{list.length} / {videos.length} PIÈCES</span>
           </div>
           <h1 className="text-white font-light leading-[0.95] tracking-[-0.02em]" style={{fontSize:"clamp(2.5rem, 7vw, 7rem)"}}>
-            Vidéo <span className="italic font-serif text-[#f59e0b]">/ Reels</span>
+            Vidéo <span className="italic font-serif text-[#FF680A]">/ Reels</span>
           </h1>
           <p className="mt-8 max-w-xl text-neutral-400 leading-relaxed">
             Réalisations filmées, capsules et reels. Intégration YouTube et Instagram.
@@ -28,7 +28,7 @@ const Video = () => {
                 onClick={() => setFilter(c)}
                 className={`px-4 py-2 border font-mono text-[0.7rem] tracking-[0.2em] uppercase transition-colors inline-flex items-center gap-2 ${
                   filter === c
-                    ? "border-[#f59e0b] text-[#f59e0b]"
+                    ? "border-[#FF680A] text-[#FF680A]"
                     : "border-[#1f1f1f] text-neutral-400 hover:text-white hover:border-[#2a2a2a]"
                 }`}
               >
@@ -89,8 +89,8 @@ const VideoCard = ({ video }) => {
             )}
             <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors" />
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-16 h-16 rounded-full border border-[#f59e0b]/70 flex items-center justify-center bg-black/40 backdrop-blur-sm group-hover:bg-[#f59e0b] group-hover:border-[#f59e0b] transition-colors">
-                <Play size={22} className="text-[#f59e0b] group-hover:text-[#0a0a0a] ml-1" strokeWidth={1.4} />
+              <div className="w-16 h-16 rounded-full border border-[#FF680A]/70 flex items-center justify-center bg-black/40 backdrop-blur-sm group-hover:bg-[#FF680A] group-hover:border-[#FF680A] transition-colors">
+                <Play size={22} className="text-[#FF680A] group-hover:text-[#0a0a0a] ml-1" strokeWidth={1.4} />
               </div>
             </div>
             <div className="absolute top-3 left-3 font-mono text-[0.62rem] tracking-[0.22em] text-neutral-300 bg-black/60 backdrop-blur-sm px-2 py-1 inline-flex items-center gap-2">

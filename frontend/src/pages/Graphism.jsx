@@ -62,7 +62,7 @@ const Graphism = () => {
           <button
             type="button"
             onClick={() => setOpen(null)}
-            className="absolute top-6 right-6 text-neutral-300 hover:text-[#f59e0b] transition-colors"
+            className="absolute top-6 right-6 text-neutral-300 hover:text-[#FF680A] transition-colors"
             aria-label="fermer"
           >
             <X size={24} strokeWidth={1.4} />
