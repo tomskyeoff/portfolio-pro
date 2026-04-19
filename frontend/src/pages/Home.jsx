@@ -24,10 +24,12 @@ const Home = () => {
         <div className="max-w-[1600px] mx-auto w-full grid grid-cols-12 gap-6 items-end mt-20 md:mt-28">
           <div className="col-span-12 lg:col-span-8 fade-up">
             <div className="sec-label mb-8">Studio de création visuelle</div>
-            <h1 className="text-white leading-[0.95] tracking-[-0.02em] font-light" style={{fontSize:"clamp(3rem, 9vw, 9rem)"}}>
-              Studio<br/>
-              <span className="italic font-serif text-[#FF680A]">SKYE</span>
-            </h1>
+            <img
+              src="/logo.png"
+              alt="Studio SKYE"
+              className="w-[280px] md:w-[420px] lg:w-[520px] h-auto block mb-2 select-none"
+              draggable={false}
+            />
             <p className="mt-10 max-w-xl text-neutral-400 text-base md:text-lg leading-relaxed">
               Nous composons des images cinématographiques. Lumière directionnelle, silence, contraste — une approche maîtrisée de la photographie, de la vidéo et du graphisme.
             </p>
