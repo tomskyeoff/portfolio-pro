@@ -55,8 +55,21 @@ const AdminLayout = () => {
           </button>
         </div>
       </aside>
-      <main className="flex-1 min-w-0 p-6 md:p-10 text-neutral-200">
-        <Outlet />
+      <main className="flex-1 min-w-0 text-neutral-200">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-4 px-6 md:px-10 py-4 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-[#161616]">
+          <div className="font-mono text-[0.65rem] tracking-[0.22em] text-neutral-500 uppercase">Backstage</div>
+          <div className="flex items-center gap-2">
+            <Link to="/" className="btn-skye primary inline-flex items-center gap-2">
+              <ExternalLink size={14} /> Retour au site
+            </Link>
+            <button onClick={onLogout} className="btn-skye inline-flex items-center gap-2">
+              <LogOut size={14} /> Déconnexion
+            </button>
+          </div>
+        </div>
+        <div className="p-6 md:p-10">
+          <Outlet />
+        </div>
       </main>
     </div>
   );

@@ -56,9 +56,10 @@ const VideosAdmin = () => {
               </select>
             </div>
             <div className="md:col-span-2">
-              <Input label="URL d'intégration (embed)" value={form.embed} onChange={(v) => setForm({...form, embed: v})} />
-              <div className="mt-2 font-mono text-[0.6rem] tracking-[0.1em] text-neutral-600">
-                YouTube : https://www.youtube.com/embed/ID · Instagram : https://www.instagram.com/reel/ID/embed
+              <Input label="URL de la vidéo" value={form.embed} onChange={(v) => setForm({...form, embed: v})} />
+              <div className="mt-2 font-mono text-[0.6rem] tracking-[0.1em] text-neutral-600 leading-relaxed">
+                <strong className="text-neutral-400">YouTube</strong> : coller l'URL embed (https://www.youtube.com/embed/ID)<br />
+                <strong className="text-neutral-400">Instagram</strong> : coller le lien du reel (https://www.instagram.com/reel/ID/). Instagram bloque l'intégration dans le site, le reel s'ouvrira dans un nouvel onglet.
               </div>
             </div>
             <Input label="Durée (ex: 01:42)" value={form.duration} onChange={(v) => setForm({...form, duration: v})} />

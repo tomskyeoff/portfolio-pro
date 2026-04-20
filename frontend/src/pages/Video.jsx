@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useContent } from "../contexts/ContentContext";
-import { Play, Youtube, Instagram } from "lucide-react";
+import { Play, Youtube, Instagram, ExternalLink } from "lucide-react";
 
 const Video = () => {
   const { videos } = useContent();
@@ -50,29 +50,51 @@ const VideoCard = ({ video }) => {
   const isYT = video.platform === "YOUTUBE";
   const thumb = isYT ? `https://img.youtube.com/vi/${extractYT(video.embed)}/hqdefault.jpg` : null;
   const aspect = isYT ? "aspect-video" : "aspect-[9/16]";
+
+  // Instagram blocks iframes by CSP — open on Instagram in a new tab instead
+  const instagramUrl = !isYT ? video.embed.replace(/\/embed\/?$/, "") : null;
+
   return (
     <div className="group">
       <div className={`relative ${aspect} overflow-hidden border border-[#141414] bg-black`}>
-        {play ? (
-          <iframe title={video.title} src={video.embed + (isYT ? "?autoplay=1" : "")} className="w-full h-full" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
+        {isYT ? (
+          play ? (
+            <iframe title={video.title} src={video.embed + "?autoplay=1"} className="w-full h-full" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
+          ) : (
+            <button type="button" onClick={() => setPlay(true)} className="absolute inset-0 w-full h-full group" aria-label={`Lire ${video.title}`}>
+              {thumb && <img src={thumb} alt={video.title} className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500" />}
+              <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors" />
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="w-16 h-16 rounded-full border border-[#FF680A]/70 flex items-center justify-center bg-black/40 backdrop-blur-sm group-hover:bg-[#FF680A] group-hover:border-[#FF680A] transition-colors">
+                  <Play size={22} className="text-[#FF680A] group-hover:text-[#0a0a0a] ml-1" strokeWidth={1.4} />
+                </div>
+              </div>
+              <div className="absolute top-3 left-3 font-mono text-[0.62rem] tracking-[0.22em] text-neutral-300 bg-black/60 backdrop-blur-sm px-2 py-1 inline-flex items-center gap-2">
+                <Youtube size={10} strokeWidth={1.6} />{video.platform}
+              </div>
+              {video.duration && <div className="absolute bottom-3 right-3 font-mono text-[0.62rem] tracking-[0.22em] text-neutral-200 bg-black/60 backdrop-blur-sm px-2 py-1">{video.duration}</div>}
+            </button>
+          )
         ) : (
-          <button type="button" onClick={() => setPlay(true)} className="absolute inset-0 w-full h-full group" aria-label={`Lire ${video.title}`}>
-            {isYT && thumb ? (
-              <img src={thumb} alt={video.title} className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500" />
-            ) : (
-              <div className="w-full h-full bg-gradient-to-br from-[#111] to-[#0a0a0a] flex items-center justify-center"><Instagram size={40} className="text-neutral-700" strokeWidth={1} /></div>
-            )}
-            <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors" />
+          <a href={instagramUrl} target="_blank" rel="noreferrer" className="absolute inset-0 w-full h-full group block" aria-label={`Voir sur Instagram ${video.title}`}>
+            <div className="w-full h-full bg-gradient-to-br from-[#1a1414] via-[#0d0d0d] to-[#0a0a0a] flex items-center justify-center">
+              <Instagram size={56} className="text-[#FF680A]/80 group-hover:text-[#FF680A] transition-colors" strokeWidth={1} />
+            </div>
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="w-16 h-16 rounded-full border border-[#FF680A]/70 flex items-center justify-center bg-black/40 backdrop-blur-sm group-hover:bg-[#FF680A] group-hover:border-[#FF680A] transition-colors">
                 <Play size={22} className="text-[#FF680A] group-hover:text-[#0a0a0a] ml-1" strokeWidth={1.4} />
               </div>
             </div>
             <div className="absolute top-3 left-3 font-mono text-[0.62rem] tracking-[0.22em] text-neutral-300 bg-black/60 backdrop-blur-sm px-2 py-1 inline-flex items-center gap-2">
-              {isYT ? <Youtube size={10} strokeWidth={1.6} /> : <Instagram size={10} strokeWidth={1.6} />}{video.platform}
+              <Instagram size={10} strokeWidth={1.6} />{video.platform}
             </div>
-            {video.duration && <div className="absolute bottom-3 right-3 font-mono text-[0.62rem] tracking-[0.22em] text-neutral-200 bg-black/60 backdrop-blur-sm px-2 py-1">{video.duration}</div>}
-          </button>
+            <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
+              <span className="font-mono text-[0.62rem] tracking-[0.22em] text-neutral-200 bg-black/60 backdrop-blur-sm px-2 py-1 inline-flex items-center gap-1.5">
+                <ExternalLink size={10} /> Voir sur Instagram
+              </span>
+              {video.duration && <span className="font-mono text-[0.62rem] tracking-[0.22em] text-neutral-200 bg-black/60 backdrop-blur-sm px-2 py-1">{video.duration}</span>}
+            </div>
+          </a>
         )}
       </div>
       <div className="mt-4 flex items-start justify-between gap-4">
