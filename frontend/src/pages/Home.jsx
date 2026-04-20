@@ -27,7 +27,7 @@ const Home = () => {
             <img
               src="/logo.png"
               alt="Studio SKYE"
-              className="w-[280px] md:w-[420px] lg:w-[520px] h-auto block mb-2 select-none"
+              className="w-[140px] md:w-[210px] lg:w-[260px] h-auto block mb-2 select-none"
               draggable={false}
             />
             <p className="mt-10 max-w-xl text-neutral-400 text-base md:text-lg leading-relaxed">

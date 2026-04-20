@@ -19,7 +19,7 @@ const Header = () => {
       <div className="max-w-[1600px] mx-auto px-6 md:px-10 flex items-center justify-between h-16">
         <Link to="/" className="flex items-center gap-3">
           <div className="w-2 h-2 bg-[#FF680A]" />
-          <img src="/logo.png" alt="Studio SKYE" className="h-7 md:h-8 w-auto select-none" draggable={false} />
+          <img src="/logo.png" alt="Studio SKYE" className="h-7 md:h-8 w-auto select-none" draggable={false} style={{filter:"brightness(0) invert(1)"}} />
         </Link>
         <nav className="hidden md:flex items-center gap-8">
           {NAV.map((n) => (
@@ -87,7 +87,7 @@ const Footer = () => {
         <div className="md:col-span-2">
           <div className="flex items-center gap-3 mb-6">
             <div className="w-2 h-2 bg-[#FF680A]" />
-            <img src="/logo.png" alt="Studio SKYE" className="h-7 w-auto select-none" draggable={false} />
+            <img src="/logo.png" alt="Studio SKYE" className="h-7 w-auto select-none" draggable={false} style={{filter:"brightness(0) invert(1)"}} />
           </div>
           <p className="text-neutral-400 max-w-md leading-relaxed text-sm">
             {studio.tagline}. Photographie, vidéo et direction artistique cinématographique.

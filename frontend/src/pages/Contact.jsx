@@ -1,7 +1,11 @@
 import React, { useState } from "react";
-import { studio, saveContactMessage } from "../mock";
+import axios from "axios";
+import { studio } from "../mock";
 import { ArrowUpRight, Instagram, Mail, MapPin, Send, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
 
 const initial = { name: "", email: "", subject: "", message: "", projectType: "Photographie" };
 
@@ -12,21 +16,33 @@ const Contact = () => {
 
   const onChange = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
     if (!form.name || !form.email || !form.message) {
       toast.error("Veuillez remplir les champs requis.");
       return;
     }
+    if (form.message.trim().length < 10) {
+      toast.error("Votre message doit contenir au moins 10 caractères.");
+      return;
+    }
     setLoading(true);
-    setTimeout(() => {
-      saveContactMessage(form);
-      setLoading(false);
+    try {
+      const { data } = await axios.post(`${API}/contact`, form, {
+        headers: { "Content-Type": "application/json" },
+      });
+      toast.success(data.message || "Message envoyé.");
       setSent(true);
-      toast.success("Message envoyé (simulation).");
       setForm(initial);
-      setTimeout(() => setSent(false), 4000);
-    }, 700);
+      setTimeout(() => setSent(false), 5000);
+    } catch (err) {
+      const detail =
+        err?.response?.data?.detail ||
+        "Une erreur est survenue. Merci de réessayer ou d'écrire à lestudioskye@gmail.com.";
+      toast.error(detail);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
