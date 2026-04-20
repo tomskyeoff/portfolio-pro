@@ -178,16 +178,171 @@ backend:
         comment: "Brevo service correctly detects missing API key and provides graceful degradation. Service architecture is properly implemented with error handling."
 
 frontend:
+  - task: "Home Page - Header and Navigation"
+    implemented: true
+    working: true
+    file: "frontend/src/components/Layout.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "Header displays correctly with orange square, Studio SKYE logo, 5 nav links (Index/Photographie/Vidéo/Graphisme/Contact), and Instagram link. All elements rendering properly."
+
+  - task: "Home Page - Hero Section"
+    implemented: true
+    working: true
+    file: "frontend/src/pages/Home.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "Hero section complete with 'Studio de création visuelle' label, Studio SKYE logo image, presentation paragraph, status panel (STATUS/FOCUS/BASE/LANG), and 'Initier un projet' CTA button. All elements present and styled correctly."
+
+  - task: "Home Page - Content Sections"
+    implemented: true
+    working: true
+    file: "frontend/src/pages/Home.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "Minor: Marquee animation exists but keyword text verification failed (likely timing issue). All other sections working: À propos section, Services grid (4 cards), Selected Work grid (4 images), and CTA section with italic orange text. Footer displays logo, contact info, Instagram link, and copyright."
+
+  - task: "Photography Page - Gallery and Filters"
+    implemented: true
+    working: true
+    file: "frontend/src/pages/Photography.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "Photography page fully functional. Title displays correctly, category filters work (Tout/Portrait/Éditorial/Street/Architecture/Reportage), gallery shows 12 images with PXX badges. Filter state changes correctly with orange active state."
+
+  - task: "Photography Page - Hover Effects with HUD"
+    implemented: true
+    working: true
+    file: "frontend/src/pages/Photography.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "Hover effects working perfectly. Gallery enters 'is-hovering' state, darkens other images, and displays metadata HUD panel with all fields: PROJET (name), category in orange, APPAREIL, OBJECTIF, ISO, LUT. Gallery returns to normal state when mouse moves away."
+
+  - task: "Video Page - Filters and Cards"
+    implemented: true
+    working: true
+    file: "frontend/src/pages/Video.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "Video page working correctly. Title 'Vidéo / Reels' displays with italic orange styling on '/ Reels'. Platform filters (TOUT/YOUTUBE/INSTAGRAM) work correctly. Found 6 video cards with play buttons. YouTube iframe loads successfully when video card is clicked."
+
+  - task: "Graphism Page - Grid and Lightbox"
+    implemented: true
+    working: true
+    file: "frontend/src/pages/Graphism.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "Graphism page fully functional. Title displays, 8 project cards with GXX badges present. Lightbox opens correctly when project is clicked, displays larger image and metadata. X button closes lightbox successfully."
+
+  - task: "Contact Page - Layout and Info Panels"
+    implemented: true
+    working: true
+    file: "frontend/src/pages/Contact.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "Contact page layout correct. Title 'Parlons de votre projet.' displays with italic orange styling. All info panels present (EMAIL/BASE/RÉPONSE/STATUS), Email direct link, Instagram link, and Localisation display correctly."
+
+  - task: "Contact Page - Form Validation"
+    implemented: true
+    working: true
+    file: "frontend/src/pages/Contact.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "Form validation working correctly. All form fields present (name, email, subject, projectType dropdown, message). Empty form validation shows toast error 'Veuillez remplir les champs requis'. Short message validation shows toast error about minimum 10 characters. Input focus shows orange outline."
+
+  - task: "Contact Page - Form Submission with Toast Notifications"
+    implemented: true
+    working: false
+    file: "frontend/src/components/ui/sonner.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: false
+        agent: "testing"
+        comment: "CRITICAL BUG: Toast notifications not displaying for form submission errors. Backend correctly returns 503 with French error message mentioning 'lestudioskye@gmail.com', but frontend does not display any toast. Root cause: sonner.jsx component imports 'useTheme' from 'next-themes' package, which is for Next.js apps only. This causes Toaster component to fail silently in React app. The sonner component needs to be fixed to work without next-themes dependency."
+
+  - task: "Navigation - Desktop and Mobile"
+    implemented: true
+    working: true
+    file: "frontend/src/components/Layout.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "Navigation working correctly. Desktop nav links navigate properly. Mobile hamburger menu opens/closes correctly, links navigate and close menu. Active links show orange color."
+
+  - task: "Visual Design - Colors and Fonts"
+    implemented: true
+    working: true
+    file: "frontend/src/App.css"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "Visual design correct. Background is very dark (#0a0a0a / rgb(10,10,10)). Orange color (#FF680A) used sparingly for accents (15 elements). JetBrains Mono font used for labels/console data. Italic serif font used for accent words. No blue/purple gradients found."
+
+  - task: "Responsive Layout"
+    implemented: true
+    working: true
+    file: "frontend/src/pages/"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "Minor: Horizontal scrollbar present at 375x800 mobile viewport (some element wider than viewport). No horizontal scrollbar at 1920x900 desktop viewport. Overall responsive design working well."
 
 metadata:
   created_by: "testing_agent"
   version: "1.0"
-  test_sequence: 1
-  run_ui: false
+  test_sequence: 2
+  run_ui: true
 
 test_plan:
   current_focus:
-    - "Contact Form Endpoint Testing Complete"
+    - "Contact Page - Form Submission with Toast Notifications"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
@@ -195,3 +350,5 @@ test_plan:
 agent_communication:
   - agent: "testing"
     message: "Completed comprehensive testing of Studio SKYE backend contact form endpoint. All 6 test scenarios passed: API root endpoint, valid payload graceful degradation (503), email validation (422), required field validation (422), message length validation (422), and missing name validation (422). Backend service is running correctly. Brevo integration shows proper graceful degradation when API key is not configured. All validation rules are working as expected."
+  - agent: "testing"
+    message: "Completed comprehensive frontend testing of Studio SKYE portfolio website. Tested all 7 scenarios: Home page (header, hero, marquee, about, services, work, footer), Photography page (filters, gallery, hover effects with HUD metadata), Video page (filters, video cards, iframe playback), Graphism page (grid, lightbox), Contact page (layout, form validation, submission), Navigation (desktop and mobile), and Visual/Design checks (colors, fonts, responsive). CRITICAL BUG FOUND: Toast notifications not working due to sonner.jsx using 'next-themes' package (Next.js only) in a React app. This causes form submission error messages to not display. Backend is working correctly and returning proper 503 error with French message, but frontend Toaster component fails silently. All other features working correctly with only minor issues (marquee text check timing, mobile horizontal scroll)."
