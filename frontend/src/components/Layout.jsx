@@ -1,7 +1,8 @@
-import React, { useState } from "react";
+import React from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
 import { Menu, X, Instagram, ArrowUpRight } from "lucide-react";
-import { studio } from "../mock";
+import { useState } from "react";
+import { useContent } from "../contexts/ContentContext";
 
 const NAV = [
   { to: "/", label: "Index", code: "00" },
@@ -11,9 +12,8 @@ const NAV = [
   { to: "/contact", label: "Contact", code: "04" },
 ];
 
-const Header = () => {
+const Header = ({ studio }) => {
   const [open, setOpen] = useState(false);
-  const loc = useLocation();
   return (
     <header className="fixed top-0 left-0 right-0 z-40 bg-[#0a0a0a]/80 backdrop-blur-md border-b border-[#161616]">
       <div className="max-w-[1600px] mx-auto px-6 md:px-10 flex items-center justify-between h-16">
@@ -38,7 +38,7 @@ const Header = () => {
           ))}
         </nav>
         <a
-          href={studio.instagram}
+          href={studio?.instagram || "#"}
           target="_blank"
           rel="noreferrer"
           className="hidden md:inline-flex items-center gap-2 text-neutral-400 hover:text-[#FF680A] transition-colors"
@@ -47,11 +47,7 @@ const Header = () => {
           <Instagram size={16} strokeWidth={1.4} />
           <span className="font-mono text-[0.7rem] tracking-[0.2em]">IG</span>
         </a>
-        <button
-          aria-label="menu"
-          onClick={() => setOpen((v) => !v)}
-          className="md:hidden text-white p-2"
-        >
+        <button aria-label="menu" onClick={() => setOpen((v) => !v)} className="md:hidden text-white p-2">
           {open ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
@@ -80,7 +76,7 @@ const Header = () => {
   );
 };
 
-const Footer = () => {
+const Footer = ({ studio }) => {
   return (
     <footer className="border-t border-[#161616] mt-24">
       <div className="max-w-[1600px] mx-auto px-6 md:px-10 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
@@ -90,27 +86,36 @@ const Footer = () => {
             <img src="/logo.png" alt="Studio SKYE" className="h-7 w-auto select-none" draggable={false} style={{filter:"brightness(0) invert(1)"}} />
           </div>
           <p className="text-neutral-400 max-w-md leading-relaxed text-sm">
-            {studio.tagline}. Photographie, vidéo et direction artistique cinématographique.
+            {studio?.tagline}. Photographie, vidéo et direction artistique cinématographique.
           </p>
         </div>
         <div>
           <div className="font-mono text-[0.65rem] tracking-[0.28em] text-neutral-500 uppercase mb-4">Contact</div>
-          <a href={`mailto:${studio.email}`} className="block text-neutral-300 hover:text-[#FF680A] transition-colors text-sm">
-            {studio.email}
+          <a href={`mailto:${studio?.email}`} className="block text-neutral-300 hover:text-[#FF680A] transition-colors text-sm">
+            {studio?.email}
           </a>
-          <span className="block text-neutral-500 text-sm mt-1 font-mono">{studio.location}</span>
+          <span className="block text-neutral-500 text-sm mt-1 font-mono">{studio?.location}</span>
         </div>
         <div>
           <div className="font-mono text-[0.65rem] tracking-[0.28em] text-neutral-500 uppercase mb-4">Suivre</div>
-          <a href={studio.instagram} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-neutral-300 hover:text-[#FF680A] transition-colors text-sm">
+          <a href={studio?.instagram} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-neutral-300 hover:text-[#FF680A] transition-colors text-sm">
             Instagram <ArrowUpRight size={14} />
           </a>
         </div>
       </div>
       <div className="border-t border-[#161616]">
-        <div className="max-w-[1600px] mx-auto px-6 md:px-10 py-5 flex items-center justify-between font-mono text-[0.65rem] tracking-[0.22em] text-neutral-500">
+        <div className="max-w-[1600px] mx-auto px-6 md:px-10 py-5 flex items-center justify-between flex-wrap gap-3 font-mono text-[0.65rem] tracking-[0.22em] text-neutral-500">
           <span>© {new Date().getFullYear()} STUDIO SKYE · TOUS DROITS RÉSERVÉS</span>
-          <span>V1.0 · FR</span>
+          <div className="flex items-center gap-6">
+            <span>V1.0 · FR</span>
+            <Link
+              to="/backstage/login"
+              className="text-neutral-600 hover:text-[#FF680A] transition-colors"
+              title="Espace admin"
+            >
+              <span className="text-neutral-700 mr-2">05</span>BACKSTAGE
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
@@ -118,11 +123,12 @@ const Footer = () => {
 };
 
 const Layout = ({ children }) => {
+  const { studio } = useContent();
   return (
     <div className="min-h-screen bg-[#0a0a0a] grain">
-      <Header />
+      <Header studio={studio} />
       <main className="pt-16">{children}</main>
-      <Footer />
+      <Footer studio={studio} />
     </div>
   );
 };

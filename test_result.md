@@ -102,68 +102,164 @@
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
 
-user_problem_statement: "Test the Studio SKYE backend contact form endpoint at POST /api/contact"
+user_problem_statement: "Test the Studio SKYE backend admin panel CRUD + auth endpoints"
 
 backend:
-  - task: "API Root Endpoint"
+  - task: "Admin Authentication Endpoints"
     implemented: true
     working: true
-    file: "backend/server.py"
+    file: "backend/routes.py"
     stuck_count: 0
     priority: "high"
     needs_retesting: false
     status_history:
       - working: true
         agent: "testing"
-        comment: "GET /api/ returns 200 with correct message 'Studio SKYE API'. Endpoint working correctly."
+        comment: "All 6 authentication tests passed: POST /admin/login with valid credentials returns 200 with token and email, wrong password/email return 401, GET /admin/me without token returns 401, with valid token returns 200 with email, with invalid token returns 401. JWT authentication working correctly."
+
+  - task: "Public Read Endpoints"
+    implemented: true
+    working: true
+    file: "backend/routes.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "All 8 public endpoint tests passed: GET /studio returns studio info with all required fields, GET /services returns 4 services, GET /photo-categories returns 5 categories with correct names, GET /photographs returns 12 photographs with all required fields, GET /videos returns 6 videos, GET /graphics returns 8 graphics with all required fields, GET /graphics/{id} works for valid ID and returns 404 for invalid ID."
+
+  - task: "Admin CRUD Operations - Studio"
+    implemented: true
+    working: true
+    file: "backend/routes.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "PUT /admin/studio successfully updates studio information and changes are reflected in public GET /studio endpoint. Original data restored after test."
+
+  - task: "Admin CRUD Operations - Services"
+    implemented: true
+    working: true
+    file: "backend/routes.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "Complete Services CRUD working: POST creates service with ID, PUT updates service successfully, DELETE removes service. All operations require authentication."
+
+  - task: "Admin CRUD Operations - Photo Categories"
+    implemented: true
+    working: true
+    file: "backend/routes.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "Complete Photo Categories CRUD working: POST creates category with ID, PUT updates category successfully, DELETE removes category. All operations require authentication."
+
+  - task: "Admin CRUD Operations - Photographs"
+    implemented: true
+    working: true
+    file: "backend/routes.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "Complete Photographs CRUD working: POST creates photograph with auto-generated code (P13), PUT updates photograph successfully, DELETE removes photograph. All operations require authentication."
+
+  - task: "Admin CRUD Operations - Videos"
+    implemented: true
+    working: true
+    file: "backend/routes.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "Complete Videos CRUD working: POST creates video with auto-generated code (V07), PUT updates video successfully, DELETE removes video. All operations require authentication."
+
+  - task: "Admin CRUD Operations - Graphics"
+    implemented: true
+    working: true
+    file: "backend/routes.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "Complete Graphics CRUD working: POST creates graphic with auto-generated code (G09), PUT updates graphic successfully, DELETE removes graphic. All operations require authentication."
+
+  - task: "Password Change Functionality"
+    implemented: true
+    working: true
+    file: "backend/routes.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "Password change working correctly: POST /admin/change-password with correct current password changes password successfully, login works with new password, password restored to original. Wrong current password correctly returns 400."
+
+  - task: "File Upload Functionality"
+    implemented: true
+    working: true
+    file: "backend/routes.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "Upload functionality working: POST /admin/upload without auth returns 401, valid PNG upload returns 200 with URL and filename, uploaded file accessible via GET, invalid file extension (.txt) returns 400. File cleanup working."
+
+  - task: "Input Validation"
+    implemented: true
+    working: true
+    file: "backend/models.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "Validation working correctly: Empty photo title returns 422, invalid video platform returns 422, service title too long returns 422. Pydantic validation properly implemented."
+
+  - task: "Authentication Requirements"
+    implemented: true
+    working: true
+    file: "backend/auth.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "All 18 admin endpoints correctly require authentication: PUT /admin/studio, all CRUD operations for services/photo-categories/photographs/videos/graphics, upload, and change-password all return 401 without valid Bearer token."
 
   - task: "Contact Form Endpoint - Valid Payload"
     implemented: true
     working: true
     file: "backend/server.py"
     stuck_count: 0
-    priority: "high"
+    priority: "medium"
     needs_retesting: false
     status_history:
       - working: true
         agent: "testing"
         comment: "POST /api/contact with valid payload returns 503 with French graceful degradation message mentioning lestudioskye@gmail.com. Brevo not configured as expected - graceful degradation working correctly."
-
-  - task: "Contact Form Validation - Email"
-    implemented: true
-    working: true
-    file: "backend/server.py"
-    stuck_count: 0
-    priority: "high"
-    needs_retesting: false
-    status_history:
-      - working: true
-        agent: "testing"
-        comment: "POST /api/contact with invalid email returns 422 with proper Pydantic validation error. Email validation working correctly."
-
-  - task: "Contact Form Validation - Required Fields"
-    implemented: true
-    working: true
-    file: "backend/server.py"
-    stuck_count: 0
-    priority: "high"
-    needs_retesting: false
-    status_history:
-      - working: true
-        agent: "testing"
-        comment: "POST /api/contact with missing required fields (name, message) returns 422 with proper validation errors. Required field validation working correctly."
-
-  - task: "Contact Form Validation - Message Length"
-    implemented: true
-    working: true
-    file: "backend/server.py"
-    stuck_count: 0
-    priority: "high"
-    needs_retesting: false
-    status_history:
-      - working: true
-        agent: "testing"
-        comment: "POST /api/contact with message shorter than 10 characters returns 422 with proper validation error. Message length validation working correctly."
 
   - task: "Brevo Email Service Integration"
     implemented: true
@@ -337,8 +433,8 @@ frontend:
 metadata:
   created_by: "testing_agent"
   version: "1.0"
-  test_sequence: 2
-  run_ui: true
+  test_sequence: 3
+  run_ui: false
 
 test_plan:
   current_focus:
@@ -352,3 +448,5 @@ agent_communication:
     message: "Completed comprehensive testing of Studio SKYE backend contact form endpoint. All 6 test scenarios passed: API root endpoint, valid payload graceful degradation (503), email validation (422), required field validation (422), message length validation (422), and missing name validation (422). Backend service is running correctly. Brevo integration shows proper graceful degradation when API key is not configured. All validation rules are working as expected."
   - agent: "testing"
     message: "Completed comprehensive frontend testing of Studio SKYE portfolio website. Tested all 7 scenarios: Home page (header, hero, marquee, about, services, work, footer), Photography page (filters, gallery, hover effects with HUD metadata), Video page (filters, video cards, iframe playback), Graphism page (grid, lightbox), Contact page (layout, form validation, submission), Navigation (desktop and mobile), and Visual/Design checks (colors, fonts, responsive). CRITICAL BUG FOUND: Toast notifications not working due to sonner.jsx using 'next-themes' package (Next.js only) in a React app. This causes form submission error messages to not display. Backend is working correctly and returning proper 503 error with French message, but frontend Toaster component fails silently. All other features working correctly with only minor issues (marquee text check timing, mobile horizontal scroll)."
+  - agent: "testing"
+    message: "Completed comprehensive testing of Studio SKYE backend admin panel CRUD + auth endpoints. ALL 59 TESTS PASSED (100% success rate). Tested: 1) Authentication (6 tests) - login with valid/invalid credentials, /admin/me with/without token, 2) Public reads (8 tests) - all endpoints return correct data counts and structure, 3) Admin CRUD (18 tests) - complete create/update/delete for studio, services, photo-categories, photographs, videos, graphics with auto-generated codes, 4) Password change (4 tests) - valid change, login with new password, restore original, reject wrong current password, 5) Uploads (4 tests) - auth required, valid PNG upload, file access, reject invalid extensions, 6) Validation (3 tests) - empty fields, invalid platforms, field length limits, 7) Auth requirements (18 tests) - all admin endpoints require Bearer token. Backend admin panel is fully functional and secure."

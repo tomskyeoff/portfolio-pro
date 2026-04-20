@@ -1,51 +1,60 @@
-from fastapi import FastAPI, APIRouter, HTTPException, status
-from dotenv import load_dotenv
-from starlette.middleware.cors import CORSMiddleware
-from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
 from pathlib import Path
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI, APIRouter, HTTPException, status
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+from dotenv import load_dotenv
+from starlette.middleware.cors import CORSMiddleware
+from motor.motor_asyncio import AsyncIOMotorClient
 from pydantic import BaseModel, Field, EmailStr
-from typing import List, Optional
-import uuid
-from datetime import datetime
+from typing import Optional
 
 from brevo_service import brevo_service
-
+from routes import router as content_router, set_db, UPLOAD_DIR
+from seed import seed_all
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
-# Configure logging early
+# Logging
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
 )
 logger = logging.getLogger(__name__)
 
-# MongoDB connection (kept for template compatibility, not used for contact)
+# MongoDB
 mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
+set_db(db)
 
-# Create the main app without a prefix
-app = FastAPI(title="Studio SKYE API")
 
-# Create a router with the /api prefix
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    try:
+        await seed_all(db)
+    except Exception as e:
+        logger.error("Seed failed: %s", e)
+    yield
+    client.close()
+
+
+app = FastAPI(title="Studio SKYE API", lifespan=lifespan)
+
+# API router with /api prefix
 api_router = APIRouter(prefix="/api")
 
 
-# Define Models
-class StatusCheck(BaseModel):
-    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    client_name: str
-    timestamp: datetime = Field(default_factory=datetime.utcnow)
+@api_router.get("/")
+async def root():
+    return {"message": "Studio SKYE API"}
 
 
-class StatusCheckCreate(BaseModel):
-    client_name: str
-
-
+# ----- Contact form (kept from previous step) ----- #
 class ContactRequest(BaseModel):
     name: str = Field(..., min_length=1, max_length=100)
     email: EmailStr
@@ -59,34 +68,10 @@ class ContactResponse(BaseModel):
     message: str
 
 
-# Base routes
-@api_router.get("/")
-async def root():
-    return {"message": "Studio SKYE API"}
-
-
-@api_router.post("/status", response_model=StatusCheck)
-async def create_status_check(input: StatusCheckCreate):
-    status_dict = input.dict()
-    status_obj = StatusCheck(**status_dict)
-    _ = await db.status_checks.insert_one(status_obj.dict())
-    return status_obj
-
-
-@api_router.get("/status", response_model=List[StatusCheck])
-async def get_status_checks():
-    status_checks = await db.status_checks.find().to_list(1000)
-    return [StatusCheck(**status_check) for status_check in status_checks]
-
-
-# -------- CONTACT FORM -------- #
-
 @api_router.post("/contact", response_model=ContactResponse)
 async def submit_contact(payload: ContactRequest):
-    """Send contact form notification + auto-confirmation via Brevo."""
-    # Graceful degradation when API key is not yet configured
     if not brevo_service.is_configured:
-        logger.warning("Contact form submitted but Brevo is not configured yet.")
+        logger.warning("Contact submission received but Brevo is not configured.")
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail=(
@@ -96,7 +81,6 @@ async def submit_contact(payload: ContactRequest):
             ),
         )
 
-    # 1) Notification to studio admin (primary, must succeed)
     ok_notify, err = await brevo_service.send_notification(
         name=payload.name,
         email=str(payload.email),
@@ -104,30 +88,15 @@ async def submit_contact(payload: ContactRequest):
         project_type=payload.projectType or "",
         message=payload.message,
     )
-
     if not ok_notify:
-        # Map common errors to friendly messages / HTTP codes
         if err == "auth":
-            raise HTTPException(
-                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-                detail="Le service d'envoi d'email rencontre un problème d'authentification. Merci de nous écrire à lestudioskye@gmail.com.",
-            )
+            raise HTTPException(status_code=503, detail="Authentification email échouée. Merci de nous écrire à lestudioskye@gmail.com.")
         if err == "rate_limit":
-            raise HTTPException(
-                status_code=status.HTTP_429_TOO_MANY_REQUESTS,
-                detail="Trop de demandes pour le moment. Merci de réessayer dans quelques instants.",
-            )
+            raise HTTPException(status_code=429, detail="Trop de demandes. Merci de réessayer dans un instant.")
         if err in ("timeout", "network"):
-            raise HTTPException(
-                status_code=status.HTTP_504_GATEWAY_TIMEOUT,
-                detail="Le service d'envoi est momentanément indisponible. Merci de réessayer.",
-            )
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="Une erreur inattendue est survenue lors de l'envoi. Merci de réessayer.",
-        )
+            raise HTTPException(status_code=504, detail="Service d'envoi indisponible. Merci de réessayer.")
+        raise HTTPException(status_code=500, detail="Erreur inattendue lors de l'envoi. Merci de réessayer.")
 
-    # 2) Confirmation email to the visitor (non-blocking — log failure silently)
     ok_conf, err_conf = await brevo_service.send_confirmation(
         name=payload.name,
         email=str(payload.email),
@@ -141,9 +110,22 @@ async def submit_contact(payload: ContactRequest):
     )
 
 
-# Include the router in the main app
+# Include routers
 app.include_router(api_router)
+app.include_router(content_router)
 
+
+# Serve uploaded files under /api/uploads/*
+@app.get("/api/uploads/{filename}")
+async def serve_upload(filename: str):
+    safe = Path(filename).name
+    dest = UPLOAD_DIR / safe
+    if not dest.exists() or not dest.is_file():
+        raise HTTPException(status_code=404, detail="Fichier introuvable")
+    return FileResponse(str(dest))
+
+
+# CORS
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
@@ -151,11 +133,3 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-# Configure logging
-# (already configured above)
-
-
-@app.on_event("shutdown")
-async def shutdown_db_client():
-    client.close()
