@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
-import { studio } from "../mock";
+import { useContent } from "../contexts/ContentContext";
 import { ArrowUpRight, Instagram, Mail, MapPin, Send, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -10,6 +10,7 @@ const API = `${BACKEND_URL}/api`;
 const initial = { name: "", email: "", subject: "", message: "", projectType: "Photographie" };
 
 const Contact = () => {
+  const { studio } = useContent();
   const [form, setForm] = useState(initial);
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
