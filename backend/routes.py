@@ -1,11 +1,19 @@
 """All public + admin routes for Studio SKYE."""
 import os
 import uuid
+import logging
 import mimetypes
 from datetime import datetime
 from pathlib import Path
 from typing import List, Optional
 
+from dotenv import load_dotenv
+
+# Ensure env vars are loaded before reading them at module import time
+load_dotenv(Path(__file__).parent / ".env", override=True)
+
+import cloudinary
+import cloudinary.uploader
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
 
 from auth import (
@@ -32,10 +40,29 @@ from models import (
     VideoIn,
 )
 
+logger = logging.getLogger(__name__)
+
 UPLOAD_DIR = Path(os.environ.get("UPLOAD_DIR", "/app/backend/uploads"))
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 ALLOWED_IMG = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif"}
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024  # 10MB
+
+# Configure Cloudinary (skipped if env vars missing → fallback to local disk)
+CLOUDINARY_CLOUD_NAME = os.environ.get("CLOUDINARY_CLOUD_NAME", "").strip()
+CLOUDINARY_API_KEY = os.environ.get("CLOUDINARY_API_KEY", "").strip()
+CLOUDINARY_API_SECRET = os.environ.get("CLOUDINARY_API_SECRET", "").strip()
+CLOUDINARY_FOLDER = os.environ.get("CLOUDINARY_FOLDER", "studio-skye").strip()
+CLOUDINARY_ENABLED = bool(CLOUDINARY_CLOUD_NAME and CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET)
+if CLOUDINARY_ENABLED:
+    cloudinary.config(
+        cloud_name=CLOUDINARY_CLOUD_NAME,
+        api_key=CLOUDINARY_API_KEY,
+        api_secret=CLOUDINARY_API_SECRET,
+        secure=True,
+    )
+    logger.info("Cloudinary configured (cloud=%s, folder=%s)", CLOUDINARY_CLOUD_NAME, CLOUDINARY_FOLDER)
+else:
+    logger.warning("Cloudinary not configured — using local disk storage at %s", UPLOAD_DIR)
 
 router = APIRouter(prefix="/api")
 
@@ -345,23 +372,42 @@ async def upload_file(file: UploadFile = File(...), email: str = Depends(require
             status_code=400,
             detail=f"Format non supporté. Formats acceptés : {', '.join(sorted(ALLOWED_IMG))}",
         )
-    # read & validate size
     content = await file.read()
     if len(content) > MAX_UPLOAD_BYTES:
         raise HTTPException(status_code=400, detail="Fichier trop volumineux (max 10 Mo).")
-    # build unique safe filename
+
+    # --- Cloudinary upload (preferred) --- #
+    if CLOUDINARY_ENABLED:
+        try:
+            result = cloudinary.uploader.upload(
+                content,
+                folder=CLOUDINARY_FOLDER,
+                resource_type="image",
+                use_filename=False,
+                unique_filename=True,
+                overwrite=False,
+            )
+            url = result.get("secure_url") or result.get("url")
+            public_id = result.get("public_id", "")
+            if not url:
+                raise RuntimeError("Cloudinary upload returned no URL")
+            return UploadResponse(url=url, filename=public_id)
+        except Exception as e:
+            logger.exception("Cloudinary upload failed, falling back to local: %s", e)
+            # Fall through to local storage
+
+    # --- Local fallback (only if Cloudinary disabled or failed) --- #
     unique = f"{datetime.utcnow().strftime('%Y%m%d%H%M%S')}-{uuid.uuid4().hex[:8]}{ext}"
     dest = UPLOAD_DIR / unique
     with open(dest, "wb") as f:
         f.write(content)
-    # Public URL (served by backend via /api/uploads)
     url = f"/api/uploads/{unique}"
     return UploadResponse(url=url, filename=unique)
 
 
 @router.delete("/admin/uploads/{name}")
 async def delete_upload(name: str, email: str = Depends(require_admin)):
-    # Prevent path traversal
+    # Local file deletion only (Cloudinary cleanup is manual or future feature)
     safe = Path(name).name
     dest = UPLOAD_DIR / safe
     if not dest.exists() or not dest.is_file():
