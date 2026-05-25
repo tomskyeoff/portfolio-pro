@@ -58,8 +58,8 @@ const VideosAdmin = () => {
             <div className="md:col-span-2">
               <Input label="URL de la vidéo" value={form.embed} onChange={(v) => setForm({...form, embed: v})} />
               <div className="mt-2 font-mono text-[0.6rem] tracking-[0.1em] text-neutral-600 leading-relaxed">
-                <strong className="text-neutral-400">YouTube</strong> : coller l'URL embed (https://www.youtube.com/embed/ID)<br />
-                <strong className="text-neutral-400">Instagram</strong> : coller le lien du reel (https://www.instagram.com/reel/ID/). Instagram bloque l'intégration dans le site, le reel s'ouvrira dans un nouvel onglet.
+                <strong className="text-neutral-400">YouTube</strong> : tout format accepté — coller l'URL classique (youtube.com/watch?v=...), courte (youtu.be/...) ou embed (youtube.com/embed/...)<br />
+                <strong className="text-neutral-400">Instagram</strong> : coller le lien du reel (https://www.instagram.com/reel/ID/). Instagram bloque l'intégration dans le site, le reel s'ouvrira dans un nouvel onglet au clic.
               </div>
             </div>
             <Input label="Durée (ex: 01:42)" value={form.duration} onChange={(v) => setForm({...form, duration: v})} />

@@ -48,7 +48,9 @@ const Video = () => {
 const VideoCard = ({ video }) => {
   const [play, setPlay] = useState(false);
   const isYT = video.platform === "YOUTUBE";
-  const thumb = isYT ? `https://img.youtube.com/vi/${extractYT(video.embed)}/hqdefault.jpg` : null;
+  const ytId = isYT ? extractYT(video.embed) : "";
+  const thumb = isYT && ytId ? `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg` : null;
+  const ytEmbedUrl = isYT ? toYTEmbed(video.embed) : "";
   const aspect = isYT ? "aspect-video" : "aspect-[9/16]";
 
   // Instagram blocks iframes by CSP — open on Instagram in a new tab instead
@@ -59,10 +61,30 @@ const VideoCard = ({ video }) => {
       <div className={`relative ${aspect} overflow-hidden border border-[#141414] bg-black`}>
         {isYT ? (
           play ? (
-            <iframe title={video.title} src={video.embed + "?autoplay=1"} className="w-full h-full" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
+            <iframe title={video.title} src={ytEmbedUrl + "?autoplay=1"} className="w-full h-full" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
           ) : (
             <button type="button" onClick={() => setPlay(true)} className="absolute inset-0 w-full h-full group" aria-label={`Lire ${video.title}`}>
-              {thumb && <img src={thumb} alt={video.title} className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500" />}
+              {ytId ? (
+                <img
+                  src={`https://i.ytimg.com/vi/${ytId}/maxresdefault.jpg`}
+                  alt={video.title}
+                  className="w-full h-full object-cover opacity-85 group-hover:opacity-100 transition-opacity duration-500"
+                  onError={(e) => {
+                    // fallback: maxresdefault is missing for some videos → try hqdefault
+                    if (!e.currentTarget.dataset.fallback) {
+                      e.currentTarget.dataset.fallback = "1";
+                      e.currentTarget.src = `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`;
+                    } else if (e.currentTarget.dataset.fallback === "1") {
+                      e.currentTarget.dataset.fallback = "2";
+                      e.currentTarget.src = `https://i.ytimg.com/vi/${ytId}/mqdefault.jpg`;
+                    }
+                  }}
+                />
+              ) : (
+                <div className="w-full h-full bg-gradient-to-br from-[#1a1010] via-[#0d0d0d] to-[#0a0a0a] flex items-center justify-center">
+                  <Youtube size={56} className="text-[#FF680A]/70" strokeWidth={1} />
+                </div>
+              )}
               <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors" />
               <div className="absolute inset-0 flex items-center justify-center">
                 <div className="w-16 h-16 rounded-full border border-[#FF680A]/70 flex items-center justify-center bg-black/40 backdrop-blur-sm group-hover:bg-[#FF680A] group-hover:border-[#FF680A] transition-colors">
@@ -109,8 +131,24 @@ const VideoCard = ({ video }) => {
 };
 
 function extractYT(url) {
-  const m = url.match(/embed\/([^?&/]+)/);
-  return m ? m[1] : "";
+  if (!url) return "";
+  // Supporte: youtube.com/embed/ID, youtube.com/watch?v=ID, youtu.be/ID, shorts/ID
+  const patterns = [
+    /youtube\.com\/embed\/([^?&/]+)/,
+    /youtube\.com\/watch\?v=([^?&]+)/,
+    /youtu\.be\/([^?&/]+)/,
+    /youtube\.com\/shorts\/([^?&/]+)/,
+  ];
+  for (const p of patterns) {
+    const m = url.match(p);
+    if (m) return m[1];
+  }
+  return "";
+}
+
+function toYTEmbed(url) {
+  const id = extractYT(url);
+  return id ? `https://www.youtube.com/embed/${id}` : url;
 }
 
 export default Video;
