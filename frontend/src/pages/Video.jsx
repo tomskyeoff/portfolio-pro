@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useContent } from "../contexts/ContentContext";
 import { Play, Youtube, Instagram, ExternalLink } from "lucide-react";
+import { absUrl } from "../lib/api";
 
 const Video = () => {
   const { videos } = useContent();
@@ -64,7 +65,9 @@ const VideoCard = ({ video }) => {
             <iframe title={video.title} src={ytEmbedUrl + "?autoplay=1"} className="w-full h-full" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
           ) : (
             <button type="button" onClick={() => setPlay(true)} className="absolute inset-0 w-full h-full group" aria-label={`Lire ${video.title}`}>
-              {ytId ? (
+              {video.thumbnail ? (
+                <img src={absUrl(video.thumbnail)} alt={video.title} className="w-full h-full object-cover opacity-85 group-hover:opacity-100 transition-opacity duration-500" />
+              ) : ytId ? (
                 <img
                   src={`https://i.ytimg.com/vi/${ytId}/maxresdefault.jpg`}
                   alt={video.title}
@@ -99,9 +102,14 @@ const VideoCard = ({ video }) => {
           )
         ) : (
           <a href={instagramUrl} target="_blank" rel="noreferrer" className="absolute inset-0 w-full h-full group block" aria-label={`Voir sur Instagram ${video.title}`}>
-            <div className="w-full h-full bg-gradient-to-br from-[#1a1414] via-[#0d0d0d] to-[#0a0a0a] flex items-center justify-center">
-              <Instagram size={56} className="text-[#FF680A]/80 group-hover:text-[#FF680A] transition-colors" strokeWidth={1} />
-            </div>
+            {video.thumbnail ? (
+              <img src={absUrl(video.thumbnail)} alt={video.title} className="w-full h-full object-cover opacity-85 group-hover:opacity-100 transition-opacity duration-500" />
+            ) : (
+              <div className="w-full h-full bg-gradient-to-br from-[#1a1414] via-[#0d0d0d] to-[#0a0a0a] flex items-center justify-center">
+                <Instagram size={56} className="text-[#FF680A]/80 group-hover:text-[#FF680A] transition-colors" strokeWidth={1} />
+              </div>
+            )}
+            <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors" />
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="w-16 h-16 rounded-full border border-[#FF680A]/70 flex items-center justify-center bg-black/40 backdrop-blur-sm group-hover:bg-[#FF680A] group-hover:border-[#FF680A] transition-colors">
                 <Play size={22} className="text-[#FF680A] group-hover:text-[#0a0a0a] ml-1" strokeWidth={1.4} />

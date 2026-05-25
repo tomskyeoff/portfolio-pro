@@ -88,6 +88,7 @@ class VideoIn(BaseModel):
     duration: str = Field(default="", max_length=10)
     year: str = Field(default="", max_length=10)
     client: str = Field(default="", max_length=100)
+    thumbnail: str = Field(default="", max_length=1000)
     order: int = 0
 
 
