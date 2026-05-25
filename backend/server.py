@@ -17,7 +17,10 @@ from routes import router as content_router, set_db, UPLOAD_DIR
 from seed import seed_all
 
 ROOT_DIR = Path(__file__).parent
-load_dotenv(ROOT_DIR / '.env')
+# Load .env only if present (dev/preview). On production env vars come from the platform.
+_env_file = ROOT_DIR / '.env'
+if _env_file.exists():
+    load_dotenv(_env_file, override=False)
 
 # Logging
 logging.basicConfig(

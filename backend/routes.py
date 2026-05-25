@@ -9,8 +9,11 @@ from typing import List, Optional
 
 from dotenv import load_dotenv
 
-# Ensure env vars are loaded before reading them at module import time
-load_dotenv(Path(__file__).parent / ".env", override=True)
+# Load env from local .env only if present (preview/dev).
+# On production (Emergent native), env vars are injected by the platform — do not override them.
+_env_file = Path(__file__).parent / ".env"
+if _env_file.exists():
+    load_dotenv(_env_file, override=False)
 
 import cloudinary
 import cloudinary.uploader
