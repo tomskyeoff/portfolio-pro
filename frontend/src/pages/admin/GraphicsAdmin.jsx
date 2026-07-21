@@ -56,7 +56,6 @@ const GraphicsAdmin = () => {
             <Input label="Année" value={form.year} onChange={(v) => setForm({...form, year: v})} />
             <Input label="Logiciel(s) utilisé(s)" value={form.software} onChange={(v) => setForm({...form, software: v})} />
             <Input label="Thème" value={form.theme} onChange={(v) => setForm({...form, theme: v})} />
-            <Input label="Ordre" type="number" value={form.order} onChange={(v) => setForm({...form, order: parseInt(v)||0})} />
             <div className="md:col-span-2">
               <label className="block font-mono text-[0.62rem] tracking-[0.22em] text-neutral-500 uppercase mb-2">Texte de présentation</label>
               <textarea rows={6} value={form.description || ""} onChange={(e) => setForm({...form, description: e.target.value})} className="w-full bg-transparent border border-[#1f1f1f] text-white px-3 py-2 focus:border-[#FF680A] outline-none resize-none" />

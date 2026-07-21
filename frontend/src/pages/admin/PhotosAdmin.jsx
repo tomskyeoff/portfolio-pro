@@ -59,7 +59,6 @@ const PhotosAdmin = () => {
               </select>
             </div>
             <Input label="Projet" value={form.project} onChange={(v) => setForm({...form, project: v})} />
-            <Input label="Ordre" type="number" value={form.order} onChange={(v) => setForm({...form, order: parseInt(v)||0})} />
             <Input label="Appareil" value={form.appareil} onChange={(v) => setForm({...form, appareil: v})} />
             <Input label="Objectif" value={form.objectif} onChange={(v) => setForm({...form, objectif: v})} />
             <Input label="ISO" value={form.iso} onChange={(v) => setForm({...form, iso: v})} />

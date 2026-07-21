@@ -122,21 +122,21 @@ async def list_photo_categories():
 @router.get("/photographs")
 async def list_photographs():
     db = get_db()
-    docs = await db.photographs.find().sort("order", 1).to_list(1000)
+    docs = await db.photographs.find().sort("createdAt", -1).to_list(1000)
     return _clean_docs(docs)
 
 
 @router.get("/videos")
 async def list_videos():
     db = get_db()
-    docs = await db.videos.find().sort("order", 1).to_list(1000)
+    docs = await db.videos.find().sort("createdAt", -1).to_list(1000)
     return _clean_docs(docs)
 
 
 @router.get("/graphics")
 async def list_graphics():
     db = get_db()
-    docs = await db.graphics.find().sort("order", 1).to_list(1000)
+    docs = await db.graphics.find().sort("createdAt", -1).to_list(1000)
     return _clean_docs(docs)
 
 

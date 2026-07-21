@@ -66,7 +66,6 @@ const VideosAdmin = () => {
             <Input label="Durée (ex: 01:42)" value={form.duration} onChange={(v) => setForm({...form, duration: v})} />
             <Input label="Année" value={form.year} onChange={(v) => setForm({...form, year: v})} />
             <Input label="Client" value={form.client} onChange={(v) => setForm({...form, client: v})} />
-            <Input label="Ordre" type="number" value={form.order} onChange={(v) => setForm({...form, order: parseInt(v)||0})} />
             <div className="md:col-span-2">
               <ImageUpload value={form.thumbnail} onChange={(v) => setForm({...form, thumbnail: v})} label="Miniature personnalisée (optionnel)" hint={form.platform === "INSTAGRAM" ? "Recommandé pour Instagram : faites une capture d'écran du reel et uploadez-la ici" : "Optionnel · Si vide, la miniature YouTube auto sera utilisée"} />
             </div>
